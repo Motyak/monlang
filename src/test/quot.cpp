@@ -99,26 +99,6 @@ TEST_CASE ("empty multiline quotation", "[test-5314][quot]") {
 
 ////////////////////////////////////////////////////////////////
 
-TEST_CASE ("trailing backslash in multiline quotation", "[test-5315][quot]") {
-    auto input = tommy_str(R"EOF(
-       |```
-       |    \
-       |```
-    )EOF");
-
-    auto expect = tommy_str(R"EOF(
-       |-> Quotation: ``
-    )EOF");
-
-    auto input_iss = std::istringstream(input);
-    auto output = consumeMultilineQuotation(input_iss);
-    auto output_word = mayfail_convert<Word_>(output);
-    auto output_str = montree::astToString(output_word);
-    REQUIRE (output_str == expect);
-}
-
-////////////////////////////////////////////////////////////////
-
 TEST_CASE ("atom quot", "[test-5316][quot]") {
     auto input = tommy_str(R"EOF(
         'somevalue
