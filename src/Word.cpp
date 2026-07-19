@@ -58,7 +58,7 @@ MayFail<ProgramWord_> consumeProgramWord(std::istringstream& input) {
 static MayFail<WordStrictly_> consumeWordStrictly(std::vector<char>& terminatorCharacters, std::istringstream& input) {
     std::vector<Atom> specialAtoms;
 
-    terminatorCharacters = {EOF};
+    terminatorCharacters = {static_cast<char>(EOF)};
     terminatorCharacters = vec_union({
         terminatorCharacters,
         ProgramSentence::RESERVED_CHARACTERS,
