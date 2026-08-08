@@ -69,14 +69,14 @@ size_t sequenceLen(const std::vector<CharacterAppearance>& sequence) {
 MayFail<void> consumeSequence(const std::vector<CharacterAppearance>& sequence, std::istringstream& input) {
     for (auto charAppearance: sequence) {
         if (charAppearance.ntimes == 0) {
-            if (input.peek() == charAppearance.c) {
+            if (input.peek() == uint8_t(charAppearance.c)) {
                 return ERR(100);
             }
             continue;
         }
 
         for (int i = 1; i <= charAppearance.ntimes; ++i) {
-            if (input.peek() != charAppearance.c) {
+            if (input.peek() != uint8_t(charAppearance.c)) {
                 return ERR(101);
             }
             input.ignore(1);
@@ -92,7 +92,7 @@ bool peekSequence(const std::vector<CharacterAppearance>& sequence, std::istring
 
     for (auto charAppearance: sequence) {
         if (charAppearance.ntimes == 0) {
-            if (input.peek() == charAppearance.c) {
+            if (input.peek() == uint8_t(charAppearance.c)) {
                 // reset flags if EOF reached etc..
                 input.clear();
                 // restore stream position
@@ -103,7 +103,7 @@ bool peekSequence(const std::vector<CharacterAppearance>& sequence, std::istring
         }
 
         for (int i = 1; i <= charAppearance.ntimes; ++i) {
-            if (input.peek() != charAppearance.c) {
+            if (input.peek() != uint8_t(charAppearance.c)) {
                 // reset flags if EOF reached etc..
                 input.clear();
                 // restore stream position
@@ -126,7 +126,7 @@ bool peekStrUntil(const std::string& str, const std::vector<char>& terminatorCha
     std::streampos initialPosition = input.tellg();
 
     for (auto c: str) {
-        if (input.peek() != c) {
+        if (input.peek() != uint8_t(c)) {
             // reset flags if EOF reached etc..
             input.clear();
             // restore stream position
@@ -137,7 +137,7 @@ bool peekStrUntil(const std::string& str, const std::vector<char>& terminatorCha
     }
 
     for (auto c: terminatorCharacters) {
-        if (input.peek() == c) {
+        if (input.peek() == uint8_t(c)) {
             // reset flags if EOF reached etc..
             input.clear();
             // restore stream position
@@ -155,7 +155,7 @@ bool peekStrUntil(const std::string& str, const std::vector<char>& terminatorCha
 
 bool peekAnyChar(const std::vector<char>& chars, std::istringstream& input) {
     for (auto c: chars) {
-        if (input.peek() == c) {
+        if (input.peek() == uint8_t(c)) {
             return true;
         }
     }
