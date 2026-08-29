@@ -73,6 +73,7 @@ xyz -> custom error (refer to manual)
 502 => SquareBracketsTerm has no continuator seq
 503 => Quotation has no continuator seq
 504 => MultilineQuotation has no continuator seq
+505 => SuperQuotation has no continuator seq
 909 => Atom has no continuator seq
 
 110 => Program has no terminator seq
