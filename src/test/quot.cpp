@@ -148,6 +148,23 @@ TEST_CASE ("superquote (not ppg)", "[test-5318][quot]") {
     REQUIRE (output_str == expect);
 }
 
+////////////////////////////////////////////////////////////////
+
+TEST_CASE ("nested superquote", "[test-5319][quot]") {
+    auto input = tommy_str(R"EOF(
+        "(("(("(" + somevar + ")"))"))"
+    )EOF");
+
+    auto expect = tommy_str(R"EOF(
+       |-> Quotation: `"(("(" + somevar + ")"))"`
+    )EOF");
+
+    auto input_iss = std::istringstream(input);
+    auto output_word = consumeWord(input_iss);
+    auto output_str = montree::astToString(output_word);
+    REQUIRE (output_str == expect);
+}
+
 //==============================================================
 // ERR
 //==============================================================

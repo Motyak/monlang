@@ -152,10 +152,11 @@ static MayFail<WordStrictly_> consumeWordStrictly(std::vector<char>& terminatorC
         return mayfail_convert<WordStrictly_>(consumeMultilineQuotation(input));
     }
     #endif
+#endif // DISABLE_QUOT
 
     auto atom = consumeAtom(terminatorCharacters, input);
 
-    #ifndef DISABLE_ATOM_QUOT
+    #if !defined DISABLE_ATOM_QUOT && !defined DISABLE_QUOT
     auto atom_quot_prefix = '\'';
     /* breakable block */ for (int i = 1; i <= 1; ++i)
     {
@@ -167,7 +168,6 @@ static MayFail<WordStrictly_> consumeWordStrictly(std::vector<char>& terminatorC
         return (WordStrictly_)move_to_heap(atom_quot);
     }
     #endif
-#endif // DISABLE_QUOT
 
     /* Atom is the "fall-through" Word */
     return mayfail_convert<WordStrictly_>(atom);

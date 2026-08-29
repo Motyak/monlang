@@ -8,6 +8,8 @@
 #include <utils/vec-utils.h>
 #include <utils/str-utils.h>
 
+#define unless(x) if(!(x))
+
 const Sequence Quotation::DELIMITERS_SEQUENCE = {'"'};
 const Sequence Quotation::MULTI_DELIMITERS_SEQUENCE = {{'`', 3_}};
 const Sequence Quotation::SUPER_INITIATOR_SEQUENCE = {'"', {'(', 2_}};
@@ -143,10 +145,6 @@ std::string consumeQuotedLine(std::istringstream& input) {
 MayFail<Quotation> consumeSuperQuotation(std::istringstream& input) {
     TRACE_CUR_FUN();
     RECORD_INPUT_STREAM_PROGRESS();
-    const std::vector<char> terminatorCharacters = {
-        sequenceFirstChar(Quotation::SUPER_INITIATOR_SEQUENCE).value(),
-        sequenceFirstChar(Quotation::SUPER_TERMINATOR_SEQUENCE).value(),
-    };
 
     if (!consumeSequence(Quotation::SUPER_INITIATOR_SEQUENCE, input)) {
         return Malformed(Quotation{}, ERR(055));
@@ -155,10 +153,26 @@ MayFail<Quotation> consumeSuperQuotation(std::istringstream& input) {
     std::string quoted;
     char currentChar;
     bool escaped = false;
+    int unbalanced = 1; // first initiator needs to be closed
 
-    until (input.peek() == EOF || input.peek() == NEWLINE \
-            || (peekSequence(Quotation::SUPER_INITIATOR_SEQUENCE, input))
-            || (peekSequence(Quotation::SUPER_TERMINATOR_SEQUENCE, input))) {
+    until (input.peek() == EOF || input.peek() == NEWLINE) {
+        if (peekSequence(Quotation::SUPER_INITIATOR_SEQUENCE, input)) {
+            unbalanced++;
+            auto len = sequenceLen(Quotation::SUPER_INITIATOR_SEQUENCE);
+            std::string seq(len, '\0');
+            input.read(seq.data(), len); // "((
+            quoted += seq;
+            continue;
+        }
+        if (peekSequence(Quotation::SUPER_TERMINATOR_SEQUENCE, input)) {
+            unbalanced--;
+            auto len = sequenceLen(Quotation::SUPER_TERMINATOR_SEQUENCE);
+            std::string seq(len, '\0');
+            input.read(seq.data(), len); // ))"
+            unless (unbalanced) break;
+            quoted += seq;
+            continue;
+        }
         input.get(currentChar);
         if (escaped) {
             quoted += currentChar == 'n'? '\n' : currentChar;
@@ -172,16 +186,7 @@ MayFail<Quotation> consumeSuperQuotation(std::istringstream& input) {
         }
     }
 
-    // if (peekSequence(Quotation::SUPER_INITIATOR_SEQUENCE, input)) {
-    //     auto len = sequenceLen(Quotation::SUPER_INITIATOR_SEQUENCE);
-    //     std::string quoted(len, '\0');
-    //     input.read(quoted.data(), len); // "((
-    //     consumeSuperQuotation(input)
-
-    //     return xxxx;
-    // }
-
-    if (!consumeSequence(Quotation::SUPER_TERMINATOR_SEQUENCE, input)) {
+    if (unbalanced) {
         auto malformed = Malformed(Quotation{quoted}, ERR(550));
         malformed.val._tokenLen = GET_INPUT_STREAM_PROGRESS(); // for err reporting
         return malformed;
