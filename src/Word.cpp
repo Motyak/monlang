@@ -138,12 +138,17 @@ static MayFail<WordStrictly_> consumeWordStrictly(std::vector<char>& terminatorC
     #endif
     #endif
 
-    #ifndef DISABLE_QUOT
+#ifndef DISABLE_QUOT
+    #ifndef DISABLE_SUPERQUOT
+    if (peekSequence(Quotation::SUPER_INITIATOR_SEQUENCE, input)) {
+        return mayfail_convert<WordStrictly_>(consumeSuperQuotation(input));
+    }
+    #endif
     if (peekSequence(Quotation::DELIMITERS_SEQUENCE, input)) {
         return mayfail_convert<WordStrictly_>(consumeQuotation(input));
     }
     #ifndef DISABLE_MULTILINE_QUOT
-    if (peekSequence(Quotation::ALT_DELIMITERS_SEQUENCE, input)) {
+    if (peekSequence(Quotation::MULTI_DELIMITERS_SEQUENCE, input)) {
         return mayfail_convert<WordStrictly_>(consumeMultilineQuotation(input));
     }
     #endif
@@ -162,7 +167,7 @@ static MayFail<WordStrictly_> consumeWordStrictly(std::vector<char>& terminatorC
         return (WordStrictly_)move_to_heap(atom_quot);
     }
     #endif
-    #endif
+#endif // DISABLE_QUOT
 
     /* Atom is the "fall-through" Word */
     return mayfail_convert<WordStrictly_>(atom);

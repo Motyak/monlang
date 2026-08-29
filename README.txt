@@ -23,6 +23,7 @@
 52 SquareBracketsTerm
 53 Quotation
 54 MultilineQuotation (Quotation)
+55 SuperQuotation (Quotation)
 
 99 Atom
 

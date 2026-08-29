@@ -7,6 +7,7 @@
 * ERR-054 missing MultilineQuotation initiator
 *   => these can only occur when calling parseXXX directly
        (not parseProgram)
+ERR-055 missing MultilineQuotation initiator
 
 ERR-102 missing ProgramSentence continuator
 ERR-103 missing Term continuator
