@@ -5,6 +5,7 @@
 #include <sstream>
 #include <optional>
 #include <variant>
+#include <cstdint>
 
 struct Quantifier {
   private:
