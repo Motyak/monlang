@@ -13,11 +13,10 @@ MayFail<Atom> consumeAtom(const std::vector<char>& terminatorCharacters, std::is
     }
 
     std::string value;
-    char currentChar;
 
+    LOOP_:
     until (input.peek() == EOF || peekAnyChar(terminatorCharacters, input)) {
-        input.get(currentChar);
-        value += currentChar;
+        value += input.get();
     }
 
     if (peekSequence({':', ':'}, input)) {
@@ -26,7 +25,7 @@ MayFail<Atom> consumeAtom(const std::vector<char>& terminatorCharacters, std::is
         while (input.peek() == ':') {
             value += input.get(); // :
         }
-        value += consumeAtom(terminatorCharacters, input).val.value;
+        goto LOOP_;
     }
     if (peekSequence({'.', '.'}, input)) {
         value += input.get(); // .
@@ -34,7 +33,7 @@ MayFail<Atom> consumeAtom(const std::vector<char>& terminatorCharacters, std::is
         while (input.peek() == '.') {
             value += input.get(); // .
         }
-        value += consumeAtom(terminatorCharacters, input).val.value;
+        goto LOOP_;
     }
 
     // means we hit a reserved character
