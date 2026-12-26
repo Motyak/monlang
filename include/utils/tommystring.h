@@ -1,6 +1,8 @@
 #ifndef TOMMYSTRING_H
 #define TOMMYSTRING_H
 
+#include <utils/mystl/mystring.h>
+
 #include <iostream>
 #include <fstream>
 #include <limits>

@@ -1,6 +1,8 @@
 #ifndef FILE_UTILS_H
 #define FILE_UTILS_H
 
+#include <utils/mystl/mystring.h>
+
 #include <fstream>
 
 class CantOpenFileException : std::exception {

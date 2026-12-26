@@ -2,6 +2,7 @@
 #define STR_UTILS_H
 
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
 #include <vector>
 #include <sstream>

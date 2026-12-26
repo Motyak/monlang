@@ -1,6 +1,8 @@
 #ifndef VEC_UTILS_H
 #define VEC_UTILS_H
 
+#include <utils/mystl/myvector.h>
+
 #include <initializer_list>
 #include <vector>
 #include <set>
