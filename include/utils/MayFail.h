@@ -6,6 +6,7 @@
 #define MAYFAIL_H
 
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/mymap.h>
 
 #include <iostream>
 #include <optional>
@@ -36,7 +37,7 @@ struct Error {
     int code;
     my::string fmt;
 
-    std::map<my::string, std::any> _info;
+    my::map<my::string, std::any> _info;
 
     Error() = default;
     Error(int code, my::string fmt) : code(code), fmt(fmt){}
