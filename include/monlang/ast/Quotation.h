@@ -3,7 +3,7 @@
 
 #include <monlang/ast/common.h>
 
-#include <string>
+#include <utils/mystl/mystring.h>
 
 struct Quotation {
     static const Sequence DELIMITERS_SEQUENCE;
@@ -14,13 +14,13 @@ struct Quotation {
     static const std::vector<char> SUPER_RESERVED_CHARACTERS;
     static const std::vector<char> MULTILINE_RESERVED_CHARACTERS;
 
-    std::string quoted;
+    my::string quoted;
 
     size_t _tokenLen = 0;
     size_t _tokenId = 123456789;
 
     Quotation() = default;
-    Quotation(const std::string&);
+    Quotation(const my::string&);
 };
 
 #endif // AST_QUOTATION_H

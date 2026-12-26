@@ -4,6 +4,7 @@
 #include <monlang/ast/common.h>
 
 #include <utils/MayFail.h>
+#include <utils/mystl/mystring.h>
 
 constexpr char SPACE = 32;
 constexpr char NEWLINE = 10;
@@ -17,7 +18,7 @@ constexpr char BACKSLASH = 92;
 MayFail<void> consumeSequence(const Sequence&, std::istringstream&);
 bool peekSequence(const Sequence&, std::istringstream&);
 // returns true if stream next characters match string + any of the terminator characters
-bool peekStrUntil(const std::string&, const std::vector<char>& terminatorCharacters, std::istringstream&);
+bool peekStrUntil(const my::string&, const std::vector<char>& terminatorCharacters, std::istringstream&);
 bool peekAnyChar(const std::vector<char>&, std::istringstream&);
 bool peekAnySeq(const std::vector<Sequence>&, std::istringstream&);
 
@@ -27,11 +28,11 @@ bool peekAnySeq(const std::vector<Sequence>&, std::istringstream&);
 
 class _TRACE_CUR_FUNC {
     static thread_local int depth;
-    std::string funcName;
+    my::string funcName;
     rdonly std::istringstream& input; // tracked variable
 
   public:
-    _TRACE_CUR_FUNC(const std::string& funcName, std::istringstream& input);
+    _TRACE_CUR_FUNC(const my::string& funcName, std::istringstream& input);
     ~_TRACE_CUR_FUNC();
 };
 

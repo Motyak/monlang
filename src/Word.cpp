@@ -37,7 +37,7 @@ namespace {
     >;
 }
 
-static Atom SpecialAtom(const std::string& value) {
+static Atom SpecialAtom(const my::string& value) {
     auto atom = Atom{value};
     atom._tokenLen = value.size();
     return atom;

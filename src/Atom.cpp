@@ -12,7 +12,7 @@ MayFail<Atom> consumeAtom(const std::vector<char>& terminatorCharacters, std::is
         return Malformed(Atom{}, ERR(995));
     }
 
-    std::string value;
+    my::string value;
 
     LOOP_:
     until (input.peek() == EOF || peekAnyChar(terminatorCharacters, input)) {
@@ -46,4 +46,4 @@ MayFail<Atom> consumeAtom(const std::vector<char>& terminatorCharacters, std::is
     return atom;
 }
 
-Atom::Atom(const std::string& value) : value(value){}
+Atom::Atom(const my::string& value) : value(value){}

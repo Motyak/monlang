@@ -39,7 +39,7 @@ MayFail<Quotation> consumeQuotation(std::istringstream& input) {
         return Malformed(Quotation{}, ERR(053));
     }
 
-    std::string quoted;
+    my::string quoted;
     char currentChar;
     bool escaped = false;
 
@@ -69,7 +69,7 @@ MayFail<Quotation> consumeQuotation(std::istringstream& input) {
     return quot;
 }
 
-static std::string consumeQuotedLine(std::istringstream&);
+static my::string consumeQuotedLine(std::istringstream&);
 
 MayFail<Quotation> consumeMultilineQuotation(std::istringstream& input) {
     TRACE_CUR_FUN();
@@ -92,7 +92,7 @@ MayFail<Quotation> consumeMultilineQuotation(std::istringstream& input) {
         return malformed;
     }
 
-    std::vector<std::string> quotedLines;
+    std::vector<my::string> quotedLines;
 
     until (input.peek() == EOF || peekSequence(indentedTerminatorSeq, input)) {
         if (input.peek() != NEWLINE && !consumeSequence(quotIndentSeq, input)) {
@@ -117,8 +117,8 @@ MayFail<Quotation> consumeMultilineQuotation(std::istringstream& input) {
     return quot;
 }
 
-std::string consumeQuotedLine(std::istringstream& input) {
-    std::string res;
+my::string consumeQuotedLine(std::istringstream& input) {
+    my::string res;
     char currentChar;
     bool escaped = false;
 
@@ -150,7 +150,7 @@ MayFail<Quotation> consumeSuperQuotation(std::istringstream& input) {
         return Malformed(Quotation{}, ERR(055));
     }
 
-    std::string quoted;
+    my::string quoted;
     char currentChar;
     bool escaped = false;
     int unbalanced = 1; // first initiator needs to be closed
@@ -159,7 +159,7 @@ MayFail<Quotation> consumeSuperQuotation(std::istringstream& input) {
         if (peekSequence(Quotation::SUPER_INITIATOR_SEQUENCE, input)) {
             unbalanced++;
             auto len = sequenceLen(Quotation::SUPER_INITIATOR_SEQUENCE);
-            std::string seq(len, '\0');
+            my::string seq(len, '\0');
             input.read(seq.data(), len); // "((
             quoted += seq;
             continue;
@@ -167,7 +167,7 @@ MayFail<Quotation> consumeSuperQuotation(std::istringstream& input) {
         if (peekSequence(Quotation::SUPER_TERMINATOR_SEQUENCE, input)) {
             unbalanced--;
             auto len = sequenceLen(Quotation::SUPER_TERMINATOR_SEQUENCE);
-            std::string seq(len, '\0');
+            my::string seq(len, '\0');
             input.read(seq.data(), len); // ))"
             unless (unbalanced) break;
             quoted += seq;
@@ -197,4 +197,4 @@ MayFail<Quotation> consumeSuperQuotation(std::istringstream& input) {
     return quot;
 }
 
-Quotation::Quotation(const std::string& quoted) : quoted(quoted){}
+Quotation::Quotation(const my::string& quoted) : quoted(quoted){}

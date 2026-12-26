@@ -5,6 +5,8 @@
 #ifndef MAYFAIL_H
 #define MAYFAIL_H
 
+#include <utils/mystl/mystring.h>
+
 #include <iostream>
 #include <optional>
 #include <variant>
@@ -14,7 +16,7 @@
 
 #define MAYFAIL_CHECK(err) \
     if (err) { \
-        throw std::runtime_error("bad MayFail access (" + err.value().fmt + ")"); \
+        throw std::runtime_error(("bad MayFail access (" + err.value().fmt + ")").c_str()); \
     }
 
 #if __has_include(<utils/mem-utils.h>)
@@ -32,12 +34,12 @@
 
 struct Error {
     int code;
-    std::string fmt;
+    my::string fmt;
 
-    std::map<std::string, std::any> _info;
+    std::map<my::string, std::any> _info;
 
     Error() = default;
-    Error(int code, std::string fmt) : code(code), fmt(fmt){}
+    Error(int code, my::string fmt) : code(code), fmt(fmt){}
     operator int() const {return code;}
 };
 #define ERR(x) Error{atoi(#x), "ERR-"#x}

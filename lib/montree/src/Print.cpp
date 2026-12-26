@@ -35,7 +35,7 @@
 #define output(a, ...) output(a, __VA_ARGS__ __VA_OPT__(,) nullptr)
 void (Print::output)(const char* strs...) {
     if (startOfNewLine) {
-        out << std::string(currIndent * TAB_SIZE, SPACE);
+        out << my::string(currIndent * TAB_SIZE, SPACE);
     }
 
     va_list args;

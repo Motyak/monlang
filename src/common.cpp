@@ -121,7 +121,7 @@ bool peekSequence(const std::vector<CharacterAppearance>& sequence, std::istring
     return true;
 }
 
-bool peekStrUntil(const std::string& str, const std::vector<char>& terminatorCharacters, std::istringstream& input) {
+bool peekStrUntil(const my::string& str, const std::vector<char>& terminatorCharacters, std::istringstream& input) {
     // save stream position
     std::streampos initialPosition = input.tellg();
 
@@ -175,7 +175,7 @@ bool peekAnySeq(const std::vector<Sequence>& seqs, std::istringstream& input) {
 
 thread_local int _TRACE_CUR_FUNC::depth = 0;
 
-_TRACE_CUR_FUNC::_TRACE_CUR_FUNC(const std::string& funcName, std::istringstream& input) : funcName(funcName), input(input) {
+_TRACE_CUR_FUNC::_TRACE_CUR_FUNC(const my::string& funcName, std::istringstream& input) : funcName(funcName), input(input) {
 #ifdef TRACE
     for (int i = 1; i <= depth - 1; ++i) {
         std::cerr << "│   ";
@@ -186,7 +186,7 @@ _TRACE_CUR_FUNC::_TRACE_CUR_FUNC(const std::string& funcName, std::istringstream
 
     std::cerr << funcName << " BEGIN";
 
-    std::string remaining = input.str().substr(input.tellg());
+    my::string remaining = input.str().substr(input.tellg());
     auto remainingAsLines = split(remaining, "\n");
     ASSERT(remainingAsLines.size() > 0);
     std::cerr << " `" << remainingAsLines[0] << "`";
@@ -209,7 +209,7 @@ _TRACE_CUR_FUNC::~_TRACE_CUR_FUNC() {
 
     std::cerr << funcName << " END";
 
-    std::string remaining = input.tellg() == -1? "" : input.str().substr(input.tellg());
+    my::string remaining = input.tellg() == -1? "" : input.str().substr(input.tellg());
     auto remainingAsLines = split(remaining, "\n");
     ASSERT(remainingAsLines.size() > 0);
     std::cerr << " `" << remainingAsLines[0] << "`";

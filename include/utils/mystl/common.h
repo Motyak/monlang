@@ -1,20 +1,9 @@
 #ifndef MYSTL_COMMON_H
 #define MYSTL_COMMON_H
 
+#include <utils/mem-utils.h> // arena_alloc()
+
 #include <cstddef>
-#include <new>
-
-// must be defined in main.cpp / entrypoint..
-// .. where the arena is instanciated
-// (but will give an overridable default definition below)
-void* arena_alloc(size_t size, size_t alignment);
-
-#ifndef INSTANCIATE_LINUX_ARENA_H
-    __attribute__((weak, noinline))
-    void* arena_alloc(size_t size, size_t alignment) {
-        return ::operator new(size, std::align_val_t{alignment});
-    }
-#endif
 
 namespace mystl {
 
