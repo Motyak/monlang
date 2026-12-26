@@ -21,8 +21,8 @@ inline my::string replace_all(const my::string& str, const my::string& from, con
 
 #define escape_newlines(str) (replace_all(str, my::string(1, /*LF*/char(10)), "\\n"))
 
-inline std::vector<my::string> split(const my::string& str, const my::string& delim) {
-    std::vector<my::string> res;
+inline my::vector<my::string> split(const my::string& str, const my::string& delim) {
+    my::vector<my::string> res;
 
     size_t start_pos = 0;
     size_t end_pos = 0;
@@ -38,8 +38,8 @@ inline std::vector<my::string> split(const my::string& str, const my::string& de
     return res;
 }
 
-inline std::vector<my::string> split_in_two(const my::string& str, const my::string& delim) {
-    std::vector<my::string> res;
+inline my::vector<my::string> split_in_two(const my::string& str, const my::string& delim) {
+    my::vector<my::string> res;
 
     size_t start_pos = 0;
     size_t end_pos = 0;
@@ -58,12 +58,12 @@ inline std::vector<my::string> split_in_two(const my::string& str, const my::str
 
 // to combine with result of split_in_two
 template <typename T>
-inline std::optional<T> second(const std::vector<T>& vec) {
+inline std::optional<T> second(const my::vector<T>& vec) {
     return vec.size() == 2? std::make_optional(vec.at(1)) : std::nullopt;
 }
 
 template <typename T>
-inline my::string join(const std::vector<my::string>& vec, const T& delimiter) {
+inline my::string join(const my::vector<my::string>& vec, const T& delimiter) {
     std::stringstream ss;
     for (size_t i = 0; i < vec.size(); ++i) {
         if (i != 0) {

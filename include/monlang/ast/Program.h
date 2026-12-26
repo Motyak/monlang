@@ -3,12 +3,14 @@
 
 #include <monlang/ast/ProgramSentence.h>
 
+#include <utils/mystl/myvector.h>
+
 struct Program {
-    std::vector<ProgramSentence> sentences;
+    my::vector<ProgramSentence> sentences;
 
     size_t _tokenId = 123456789;
     Program() = default;
-    Program(const std::vector<ProgramSentence>&);
+    Program(const my::vector<ProgramSentence>&);
 };
 
 #endif // AST_PROGRAM_H

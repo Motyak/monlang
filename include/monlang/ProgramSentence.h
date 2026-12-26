@@ -5,9 +5,11 @@
 
 #include <monlang/Word.h>
 
+#include <utils/mystl/myvector.h>
+
 template<>
 struct MayFail_<ProgramSentence> {
-    std::vector<MayFail<ProgramWord_>> programWords;
+    my::vector<MayFail<ProgramWord_>> programWords;
 
     size_t _tokenLeadingNewlines = 0; // added by consumeProgram / consumeCurlyBracketsGroup
     size_t _tokenIndentSpaces = 0;
@@ -16,7 +18,7 @@ struct MayFail_<ProgramSentence> {
     size_t _tokenId = 123456789;
 
     MayFail_() = default;
-    explicit MayFail_(const std::vector<MayFail<ProgramWord_>>&);
+    explicit MayFail_(const my::vector<MayFail<ProgramWord_>>&);
     explicit MayFail_(const MayFail_<Term>&); // for casting term to sen
 
     explicit MayFail_(const ProgramSentence&);

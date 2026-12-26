@@ -55,8 +55,8 @@ MayFail<ProgramWord_> consumeProgramWord(std::istringstream& input) {
     return mayfail_cast<ProgramWord_>(consumeWord(input));
 }
 
-static MayFail<WordStrictly_> consumeWordStrictly(std::vector<char>& terminatorCharacters, std::istringstream& input) {
-    std::vector<Atom> specialAtoms;
+static MayFail<WordStrictly_> consumeWordStrictly(my::vector<char>& terminatorCharacters, std::istringstream& input) {
+    my::vector<Atom> specialAtoms;
 
     terminatorCharacters = {static_cast<char>(EOF)};
     terminatorCharacters = vec_union({
@@ -174,7 +174,7 @@ static MayFail<WordStrictly_> consumeWordStrictly(std::vector<char>& terminatorC
 }
 
 MayFail<Word_> consumeWord(std::istringstream& input) {
-    std::vector<char> terminatorCharacters;
+    my::vector<char> terminatorCharacters;
     auto word = consumeWordStrictly(/*OUT*/terminatorCharacters, input);
 
     if (word.has_error()) {
@@ -266,7 +266,7 @@ Word get_word(const ProgramWord& pw) {
 }
 
 Term as_term(const Word& word) {
-    auto words = std::vector<Word>{word};
+    auto words = my::vector<Word>{word};
     auto term = Term{words};
     term._tokenLen = token_len(word); // require knowing..
                                       // ..about all words

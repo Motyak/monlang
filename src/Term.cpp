@@ -9,11 +9,11 @@
 
 const Sequence Term::CONTINUATOR_SEQUENCE = {SPACE};
 
-const std::vector<char> Term::RESERVED_CHARACTERS = {
+const my::vector<char> Term::RESERVED_CHARACTERS = {
     sequenceFirstChar(CONTINUATOR_SEQUENCE).value()
 };
 
-static MayFail<MayFail_<Term>> _consumeTerm(const std::vector<Sequence>& terminatorSequences, std::istringstream& input) {
+static MayFail<MayFail_<Term>> _consumeTerm(const my::vector<Sequence>& terminatorSequences, std::istringstream& input) {
     TRACE_CUR_FUN();
     RECORD_INPUT_STREAM_PROGRESS();
 
@@ -25,7 +25,7 @@ static MayFail<MayFail_<Term>> _consumeTerm(const std::vector<Sequence>& termina
         return Malformed(MayFail_<Term>{}, ERR(131));
     }
 
-    std::vector<MayFail<Word_>> words;
+    my::vector<MayFail<Word_>> words;
     MayFail<Word_> currentWord;
 
     LOOP do {
@@ -51,8 +51,8 @@ static MayFail<MayFail_<Term>> _consumeTerm(const std::vector<Sequence>& termina
     return term;
 }
 
-MayFail<MayFail_<Term>> consumeTerm(const std::vector<char>& terminatorCharacters, std::istringstream& input) {
-    std::vector<Sequence> terminatorSequences;
+MayFail<MayFail_<Term>> consumeTerm(const my::vector<char>& terminatorCharacters, std::istringstream& input) {
+    my::vector<Sequence> terminatorSequences;
     for (auto c: terminatorCharacters) {
         terminatorSequences.push_back({c});
     }
@@ -69,7 +69,7 @@ MayFail<MayFail_<Term>> consumeTerm(std::istringstream& input) {
 
 ///////////////////////////////////////////////////////////
 
-Term::Term(const std::vector<Word>& words) : words(words){}
+Term::Term(const my::vector<Word>& words) : words(words){}
 
 Term::Term(const Word& word) {
     *this = as_term(word);
@@ -79,10 +79,10 @@ Term::operator Word() const {
     return as_word(*this);
 }
 
-MayFail_<Term>::MayFail_(const std::vector<MayFail<Word_>>& words) : words(words){}
+MayFail_<Term>::MayFail_(const my::vector<MayFail<Word_>>& words) : words(words){}
 
 MayFail_<Term>::MayFail_(const Term& term) {
-    std::vector<MayFail<Word_>> res;
+    my::vector<MayFail<Word_>> res;
     for (auto e: term.words) {
         res.push_back(wrap_w(e));
     }
@@ -92,7 +92,7 @@ MayFail_<Term>::MayFail_(const Term& term) {
 }
 
 MayFail_<Term>::operator Term() const {
-    std::vector<Word> words;
+    my::vector<Word> words;
     for (auto e: this->words) {
         words.push_back(unwrap_w(e.value()));
     }

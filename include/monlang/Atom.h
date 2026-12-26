@@ -5,6 +5,8 @@
 
 #include <monlang/common.h>
 
-MayFail<Atom> consumeAtom(const std::vector<char>& terminatorCharacters, std::istringstream& input);
+#include <utils/mystl/myvector.h>
+
+MayFail<Atom> consumeAtom(const my::vector<char>& terminatorCharacters, std::istringstream& input);
 
 #endif // ATOM_H

@@ -4,7 +4,7 @@
 #include <utils/loop-utils.h>
 #include <utils/vec-utils.h>
 
-MayFail<Atom> consumeAtom(const std::vector<char>& terminatorCharacters, std::istringstream& input) {
+MayFail<Atom> consumeAtom(const my::vector<char>& terminatorCharacters, std::istringstream& input) {
     TRACE_CUR_FUN();
     RECORD_INPUT_STREAM_PROGRESS();
 

@@ -18,7 +18,7 @@ const Sequence ProgramSentence::TAB_SEQUENCE = {{SPACE, 4_}};
 const Sequence ProgramSentence::CONTINUATOR_SEQUENCE = {SPACE};
 const Sequence ProgramSentence::TERMINATOR_SEQUENCE __attribute__((init_priority(3000))) = {NEWLINE};
 
-const std::vector<char> ProgramSentence::RESERVED_CHARACTERS = {
+const my::vector<char> ProgramSentence::RESERVED_CHARACTERS = {
     sequenceFirstChar(TAB_SEQUENCE).value(),
     sequenceFirstChar(CONTINUATOR_SEQUENCE).value(),
     sequenceFirstChar(TERMINATOR_SEQUENCE).value()
@@ -60,7 +60,7 @@ MayFail<MayFail_<ProgramSentence>> consumeProgramSentence(std::istringstream& in
         return malformed;
     }
 
-    std::vector<MayFail<ProgramWord_>> programWords;
+    my::vector<MayFail<ProgramWord_>> programWords;
     MayFail<ProgramWord_> currentWord;
 
     LOOP until (input.peek() == EOF || peekSequence(ProgramSentence::TERMINATOR_SEQUENCE, input)) {
@@ -103,11 +103,11 @@ MayFail<MayFail_<ProgramSentence>> consumeProgramSentence(std::istringstream& in
 
 ///////////////////////////////////////////////////////////
 
-ProgramSentence::ProgramSentence(const std::vector<ProgramWord>& programWords)
+ProgramSentence::ProgramSentence(const my::vector<ProgramWord>& programWords)
         : programWords(programWords){}
 
 ProgramSentence::ProgramSentence(const Term& term) {
-    std::vector<ProgramWord> programWords;
+    my::vector<ProgramWord> programWords;
     for (auto word: term.words) {
         programWords.push_back(variant_cast(word));
     }
@@ -116,7 +116,7 @@ ProgramSentence::ProgramSentence(const Term& term) {
 }
 
 ProgramSentence::operator Term() const {
-    std::vector<Word> words;
+    my::vector<Word> words;
     for (auto pw: programWords) {
         words.push_back(get_word(pw));
     }
@@ -125,11 +125,11 @@ ProgramSentence::operator Term() const {
     return res;
 }
 
-MayFail_<ProgramSentence>::MayFail_(const std::vector<MayFail<ProgramWord_>>& programWords)
+MayFail_<ProgramSentence>::MayFail_(const my::vector<MayFail<ProgramWord_>>& programWords)
         : programWords(programWords){}
 
 MayFail_<ProgramSentence>::MayFail_(const MayFail_<Term>& term) {
-    std::vector<MayFail<ProgramWord_>> programWords;
+    my::vector<MayFail<ProgramWord_>> programWords;
     for (auto word: term.words) {
         programWords.push_back(mayfail_cast<ProgramWord_>(word));
     }
@@ -138,7 +138,7 @@ MayFail_<ProgramSentence>::MayFail_(const MayFail_<Term>& term) {
 }
 
 MayFail_<ProgramSentence>::MayFail_(const ProgramSentence& sentence) {
-    std::vector<MayFail<ProgramWord_>> programWords;
+    my::vector<MayFail<ProgramWord_>> programWords;
     for (auto e: sentence.programWords) {
         programWords.push_back(wrap_pw(e));
     }
@@ -151,7 +151,7 @@ MayFail_<ProgramSentence>::MayFail_(const ProgramSentence& sentence) {
 }
 
 MayFail_<ProgramSentence>::operator ProgramSentence() const {
-    std::vector<ProgramWord> programWords;
+    my::vector<ProgramWord> programWords;
     for (auto e: this->programWords) {
         programWords.push_back(unwrap_pw(e.value()));
     }

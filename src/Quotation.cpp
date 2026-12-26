@@ -15,15 +15,15 @@ const Sequence Quotation::MULTI_DELIMITERS_SEQUENCE = {{'`', 3_}};
 const Sequence Quotation::SUPER_INITIATOR_SEQUENCE = {'"', {'(', 2_}};
 const Sequence Quotation::SUPER_TERMINATOR_SEQUENCE = {{')', 2_}, '"'};
 
-const std::vector<char> Quotation::SINGLELINE_RESERVED_CHARACTERS = {
+const my::vector<char> Quotation::SINGLELINE_RESERVED_CHARACTERS = {
     sequenceFirstChar(Quotation::DELIMITERS_SEQUENCE).value(),
 };
 
-const std::vector<char> Quotation::MULTILINE_RESERVED_CHARACTERS = {
+const my::vector<char> Quotation::MULTILINE_RESERVED_CHARACTERS = {
     sequenceFirstChar(Quotation::MULTI_DELIMITERS_SEQUENCE).value(),
 };
 
-const std::vector<char> Quotation::SUPER_RESERVED_CHARACTERS = {
+const my::vector<char> Quotation::SUPER_RESERVED_CHARACTERS = {
     sequenceFirstChar(SUPER_INITIATOR_SEQUENCE).value(),
     sequenceFirstChar(SUPER_TERMINATOR_SEQUENCE).value(),
 };
@@ -31,7 +31,7 @@ const std::vector<char> Quotation::SUPER_RESERVED_CHARACTERS = {
 MayFail<Quotation> consumeQuotation(std::istringstream& input) {
     TRACE_CUR_FUN();
     RECORD_INPUT_STREAM_PROGRESS();
-    const std::vector<char> terminatorCharacters = {
+    const my::vector<char> terminatorCharacters = {
         sequenceFirstChar(Quotation::DELIMITERS_SEQUENCE).value(),
     };
 
@@ -92,7 +92,7 @@ MayFail<Quotation> consumeMultilineQuotation(std::istringstream& input) {
         return malformed;
     }
 
-    std::vector<my::string> quotedLines;
+    my::vector<my::string> quotedLines;
 
     until (input.peek() == EOF || peekSequence(indentedTerminatorSeq, input)) {
         if (input.peek() != NEWLINE && !consumeSequence(quotIndentSeq, input)) {

@@ -15,7 +15,7 @@ const Sequence ParenthesesGroup::INITIATOR_SEQUENCE = {'('};
 const Sequence ParenthesesGroup::CONTINUATOR_SEQUENCE = {',', SPACE};
 const Sequence ParenthesesGroup::TERMINATOR_SEQUENCE = {')'};
 
-const std::vector<char> ParenthesesGroup::RESERVED_CHARACTERS = {
+const my::vector<char> ParenthesesGroup::RESERVED_CHARACTERS = {
     sequenceFirstChar(INITIATOR_SEQUENCE).value(),
     sequenceFirstChar(CONTINUATOR_SEQUENCE).value(),
     sequenceFirstChar(TERMINATOR_SEQUENCE).value(),
@@ -24,11 +24,11 @@ const std::vector<char> ParenthesesGroup::RESERVED_CHARACTERS = {
 MayFail<MayFail_<ParenthesesGroup>> consumeParenthesesGroup(std::istringstream& input) {
     TRACE_CUR_FUN();
     RECORD_INPUT_STREAM_PROGRESS();
-    std::vector<char> terminatorCharacters = {
+    my::vector<char> terminatorCharacters = {
         sequenceFirstChar(ParenthesesGroup::TERMINATOR_SEQUENCE).value(),
         sequenceFirstChar(ProgramSentence::TERMINATOR_SEQUENCE).value(),
     };
-    const std::vector<char> termTerminatorChars = {
+    const my::vector<char> termTerminatorChars = {
         sequenceFirstChar(ParenthesesGroup::CONTINUATOR_SEQUENCE).value(),
         sequenceFirstChar(ParenthesesGroup::TERMINATOR_SEQUENCE).value(),
         sequenceFirstChar(ProgramSentence::TERMINATOR_SEQUENCE).value(),
@@ -45,7 +45,7 @@ MayFail<MayFail_<ParenthesesGroup>> consumeParenthesesGroup(std::istringstream& 
         return empty_pg;
     }
 
-    std::vector<MayFail<MayFail_<Term>>> terms;
+    my::vector<MayFail<MayFail_<Term>>> terms;
     MayFail<MayFail_<Term>> currentTerm;
 
     LOOP until (input.peek() == EOF || peekAnyChar(terminatorCharacters, input)) {
@@ -75,9 +75,9 @@ MayFail<MayFail_<ParenthesesGroup>> consumeParenthesesGroup(std::istringstream& 
 
 ///////////////////////////////////////////////////////////
 
-ParenthesesGroup::ParenthesesGroup(const std::vector<Term>& terms) : terms(terms){}
+ParenthesesGroup::ParenthesesGroup(const my::vector<Term>& terms) : terms(terms){}
 
-MayFail_<ParenthesesGroup>::MayFail_(const std::vector<MayFail<MayFail_<Term>>>& terms) : terms(terms){}
+MayFail_<ParenthesesGroup>::MayFail_(const my::vector<MayFail<MayFail_<Term>>>& terms) : terms(terms){}
 
 MayFail_<ParenthesesGroup>::MayFail_(const ParenthesesGroup& pg) {
     this->terms = vec_cast<MayFail<MayFail_<Term>>>(pg.terms);

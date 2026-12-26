@@ -4,15 +4,16 @@
 #include <monlang/ast/common.h>
 
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
 struct Quotation {
     static const Sequence DELIMITERS_SEQUENCE;
     static const Sequence MULTI_DELIMITERS_SEQUENCE;
     static const Sequence SUPER_INITIATOR_SEQUENCE;
     static const Sequence SUPER_TERMINATOR_SEQUENCE;
-    static const std::vector<char> SINGLELINE_RESERVED_CHARACTERS;
-    static const std::vector<char> SUPER_RESERVED_CHARACTERS;
-    static const std::vector<char> MULTILINE_RESERVED_CHARACTERS;
+    static const my::vector<char> SINGLELINE_RESERVED_CHARACTERS;
+    static const my::vector<char> SUPER_RESERVED_CHARACTERS;
+    static const my::vector<char> MULTILINE_RESERVED_CHARACTERS;
 
     my::string quoted;
 

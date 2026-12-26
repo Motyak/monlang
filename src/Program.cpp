@@ -7,7 +7,7 @@
 MayFail<MayFail_<Program>> consumeProgram(std::istringstream& input) {
     TRACE_CUR_FUN();
 
-    std::vector<MayFail<MayFail_<ProgramSentence>>> sentences;
+    my::vector<MayFail<MayFail_<ProgramSentence>>> sentences;
     MayFail<MayFail_<ProgramSentence>> currentSentence;
 
     auto newlines = size_t(0);
@@ -35,9 +35,9 @@ MayFail<MayFail_<Program>> consumeProgram(std::istringstream& input) {
 
 ///////////////////////////////////////////////////////////
 
-Program::Program(const std::vector<ProgramSentence>& sentences) : sentences(sentences){}
+Program::Program(const my::vector<ProgramSentence>& sentences) : sentences(sentences){}
 
-MayFail_<Program>::MayFail_(const std::vector<MayFail<MayFail_<ProgramSentence>>>& sentences) : sentences(sentences){}
+MayFail_<Program>::MayFail_(const my::vector<MayFail<MayFail_<ProgramSentence>>>& sentences) : sentences(sentences){}
 
 MayFail_<Program>::MayFail_(const Program& prog) {
     this->sentences = vec_cast<MayFail<MayFail_<ProgramSentence>>>(prog.sentences);

@@ -5,15 +5,17 @@
 
 #include <monlang/Term.h>
 
+#include <utils/mystl/myvector.h>
+
 template<>
 struct MayFail_<ParenthesesGroup> {
-    std::vector<MayFail<MayFail_<Term>>> terms;
+    my::vector<MayFail<MayFail_<Term>>> terms;
 
     size_t _tokenLen = 0;
     size_t _tokenId = 123456789;
     bool _implicit = false;
     MayFail_() = default;
-    explicit MayFail_(const std::vector<MayFail<MayFail_<Term>>>&);
+    explicit MayFail_(const my::vector<MayFail<MayFail_<Term>>>&);
 
     explicit MayFail_(const ParenthesesGroup&);
     explicit operator ParenthesesGroup() const;

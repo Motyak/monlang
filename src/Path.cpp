@@ -8,12 +8,12 @@
 
 const Sequence Path::SEPARATOR_SEQUENCE = {'.'};
 
-const std::vector<char> Path::RESERVED_CHARACTERS = {
+const my::vector<char> Path::RESERVED_CHARACTERS = {
     sequenceFirstChar(Path::SEPARATOR_SEQUENCE).value()
 };
 
 Malformed<Malformed_<Path>>
-consumePath(PostfixLeftPart& accumulatedPostfixLeftPart, const std::vector<char>& terminatorCharacters, std::istringstream& input) {
+consumePath(PostfixLeftPart& accumulatedPostfixLeftPart, const my::vector<char>& terminatorCharacters, std::istringstream& input) {
     RECORD_INPUT_STREAM_PROGRESS();
     input.ignore(1); // .
     auto whats_right_behind = consumeAtom(terminatorCharacters, input);

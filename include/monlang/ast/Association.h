@@ -4,7 +4,7 @@
 #include <monlang/ast/Word.h>
 #include <monlang/ast/common.h>
 
-#include <vector>
+#include <utils/mystl/myvector.h>
 
 using AssociationLeftPart = std::variant<
     Atom*,
@@ -18,7 +18,7 @@ using AssociationLeftPart = std::variant<
 
 struct Association {
     static const Sequence SEPARATOR_SEQUENCE;
-    static const std::vector<char> RESERVED_CHARACTERS;
+    static const my::vector<char> RESERVED_CHARACTERS;
 
     AssociationLeftPart leftPart;
     Word rightPart;

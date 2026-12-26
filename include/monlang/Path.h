@@ -4,6 +4,8 @@
 #include <monlang/ast/Path.h>
 #include <monlang/Atom.h>
 
+#include <utils/mystl/myvector.h>
+
 // this "entity" would never be returned if left part was Malformed
 template <>
 struct MayFail_<Path> {
@@ -19,6 +21,6 @@ struct MayFail_<Path> {
 };
 
 Malformed<Malformed_<Path>>
-consumePath(PostfixLeftPart& accumulatedPostfixLeftPart, const std::vector<char>& terminatorCharacters, std::istringstream& input);
+consumePath(PostfixLeftPart& accumulatedPostfixLeftPart, const my::vector<char>& terminatorCharacters, std::istringstream& input);
 
 #endif // PATH_H

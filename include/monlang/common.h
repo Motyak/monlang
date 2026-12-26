@@ -5,6 +5,7 @@
 
 #include <utils/MayFail.h>
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
 constexpr char SPACE = 32;
 constexpr char NEWLINE = 10;
@@ -18,9 +19,9 @@ constexpr char BACKSLASH = 92;
 MayFail<void> consumeSequence(const Sequence&, std::istringstream&);
 bool peekSequence(const Sequence&, std::istringstream&);
 // returns true if stream next characters match string + any of the terminator characters
-bool peekStrUntil(const my::string&, const std::vector<char>& terminatorCharacters, std::istringstream&);
-bool peekAnyChar(const std::vector<char>&, std::istringstream&);
-bool peekAnySeq(const std::vector<Sequence>&, std::istringstream&);
+bool peekStrUntil(const my::string&, const my::vector<char>& terminatorCharacters, std::istringstream&);
+bool peekAnyChar(const my::vector<char>&, std::istringstream&);
+bool peekAnySeq(const my::vector<Sequence>&, std::istringstream&);
 
 ////////////////////////////////////////////////////////////////
 

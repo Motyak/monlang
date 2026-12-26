@@ -10,7 +10,7 @@
 
 const Sequence CurlyBracketsGroup::INITIATOR_SEQUENCE = {'{'};
 const Sequence CurlyBracketsGroup::TERMINATOR_SEQUENCE = {'}'};
-const std::vector<char> CurlyBracketsGroup::RESERVED_CHARACTERS = {
+const my::vector<char> CurlyBracketsGroup::RESERVED_CHARACTERS = {
     sequenceFirstChar(INITIATOR_SEQUENCE).value(),
     sequenceFirstChar(TERMINATOR_SEQUENCE).value(),
 };
@@ -34,7 +34,7 @@ MayFail<MayFail_<CurlyBracketsGroup>> consumeCurlyBracketsGroup(std::istringstre
 
     /* handle single term expression */
     if (!peekSequence(ProgramSentence::TERMINATOR_SEQUENCE, input)) {
-        std::vector<char> termTerminatorChars = {
+        my::vector<char> termTerminatorChars = {
             sequenceFirstChar(CurlyBracketsGroup::TERMINATOR_SEQUENCE).value(),
         };
         auto term = consumeTerm(termTerminatorChars, input);
@@ -58,7 +58,7 @@ MayFail<MayFail_<CurlyBracketsGroup>> consumeCurlyBracketsGroup(std::istringstre
     indentLevel++;
     defer { indentLevel--; }; // restore indent level, because global
 
-    std::vector<MayFail<MayFail_<ProgramSentence>>> sentences;
+    my::vector<MayFail<MayFail_<ProgramSentence>>> sentences;
     MayFail<MayFail_<ProgramSentence>> currentSentence;
 
     auto newlines = size_t(0);
@@ -95,10 +95,10 @@ MayFail<MayFail_<CurlyBracketsGroup>> consumeCurlyBracketsGroup(std::istringstre
 
 ////////////////////////////////////////////////////////////////
 
-CurlyBracketsGroup::CurlyBracketsGroup(const std::vector<ProgramSentence>& sentences)
+CurlyBracketsGroup::CurlyBracketsGroup(const my::vector<ProgramSentence>& sentences)
         : Program{sentences}{}
 
-CurlyBracketsGroup::CurlyBracketsGroup(const std::vector<ProgramSentence>& sentences, const std::optional<Term>& term)
+CurlyBracketsGroup::CurlyBracketsGroup(const my::vector<ProgramSentence>& sentences, const std::optional<Term>& term)
         : Program{sentences}, term(term){}
 
 CurlyBracketsTerm::CurlyBracketsTerm(const Term& term)
@@ -106,10 +106,10 @@ CurlyBracketsTerm::CurlyBracketsTerm(const Term& term)
 
 ///////////////////////////////////////////////////////////
 
-MayFail_<CurlyBracketsGroup>::MayFail_(const std::vector<MayFail<MayFail_<ProgramSentence>>>& sentences)
+MayFail_<CurlyBracketsGroup>::MayFail_(const my::vector<MayFail<MayFail_<ProgramSentence>>>& sentences)
         : MayFail_<Program>(sentences){}
 
-MayFail_<CurlyBracketsGroup>::MayFail_(const std::vector<MayFail<MayFail_<ProgramSentence>>>& sentences, const std::optional<MayFail<MayFail_<Term>>>& term)
+MayFail_<CurlyBracketsGroup>::MayFail_(const my::vector<MayFail<MayFail_<ProgramSentence>>>& sentences, const std::optional<MayFail<MayFail_<Term>>>& term)
         : MayFail_<Program>(sentences), term(term){}
 
 MayFail_<CurlyBracketsGroup>::MayFail_(const CurlyBracketsGroup& cbg) {

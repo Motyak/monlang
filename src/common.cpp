@@ -49,7 +49,7 @@ std::ostream& operator<<(std::ostream& out, const Sequence& seq) {
     return out;
 }
 
-std::optional<char> sequenceFirstChar(const std::vector<CharacterAppearance>& sequence) {
+std::optional<char> sequenceFirstChar(const my::vector<CharacterAppearance>& sequence) {
     for (auto charAppearance: sequence) {
         if (charAppearance.ntimes > 0) {
             return charAppearance.c;
@@ -58,7 +58,7 @@ std::optional<char> sequenceFirstChar(const std::vector<CharacterAppearance>& se
     return {};
 }
 
-size_t sequenceLen(const std::vector<CharacterAppearance>& sequence) {
+size_t sequenceLen(const my::vector<CharacterAppearance>& sequence) {
     size_t len = 0;
     for (auto charAppearance: sequence) {
         len += charAppearance.ntimes;
@@ -66,7 +66,7 @@ size_t sequenceLen(const std::vector<CharacterAppearance>& sequence) {
     return len;
 }
 
-MayFail<void> consumeSequence(const std::vector<CharacterAppearance>& sequence, std::istringstream& input) {
+MayFail<void> consumeSequence(const my::vector<CharacterAppearance>& sequence, std::istringstream& input) {
     for (auto charAppearance: sequence) {
         if (charAppearance.ntimes == 0) {
             if (input.peek() == uint8_t(charAppearance.c)) {
@@ -86,7 +86,7 @@ MayFail<void> consumeSequence(const std::vector<CharacterAppearance>& sequence, 
     return OK();
 }
 
-bool peekSequence(const std::vector<CharacterAppearance>& sequence, std::istringstream& input) {
+bool peekSequence(const my::vector<CharacterAppearance>& sequence, std::istringstream& input) {
     // save stream position
     std::streampos initialPosition = input.tellg();
 
@@ -121,7 +121,7 @@ bool peekSequence(const std::vector<CharacterAppearance>& sequence, std::istring
     return true;
 }
 
-bool peekStrUntil(const my::string& str, const std::vector<char>& terminatorCharacters, std::istringstream& input) {
+bool peekStrUntil(const my::string& str, const my::vector<char>& terminatorCharacters, std::istringstream& input) {
     // save stream position
     std::streampos initialPosition = input.tellg();
 
@@ -153,7 +153,7 @@ bool peekStrUntil(const my::string& str, const std::vector<char>& terminatorChar
     return false;
 }
 
-bool peekAnyChar(const std::vector<char>& chars, std::istringstream& input) {
+bool peekAnyChar(const my::vector<char>& chars, std::istringstream& input) {
     for (auto c: chars) {
         if (input.peek() == uint8_t(c)) {
             return true;
@@ -162,7 +162,7 @@ bool peekAnyChar(const std::vector<char>& chars, std::istringstream& input) {
     return false;
 }
 
-bool peekAnySeq(const std::vector<Sequence>& seqs, std::istringstream& input) {
+bool peekAnySeq(const my::vector<Sequence>& seqs, std::istringstream& input) {
     for (auto seq: seqs) {
         if (peekSequence(seq, input)) {
             return true;

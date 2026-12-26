@@ -5,11 +5,13 @@
 #include <monlang/ast/Atom.h>
 #include <monlang/ast/common.h>
 
+#include <utils/mystl/myvector.h>
+
 using PathLeftPart = PostfixLeftPart;
 
 struct Path {
     static const Sequence SEPARATOR_SEQUENCE;
-    static const std::vector<char> RESERVED_CHARACTERS;
+    static const my::vector<char> RESERVED_CHARACTERS;
 
     PathLeftPart leftPart;
     Atom rightPart;

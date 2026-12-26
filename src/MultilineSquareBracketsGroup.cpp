@@ -16,7 +16,7 @@ const Sequence MultilineSquareBracketsGroup::INITIATOR_SEQUENCE __attribute__((i
 });
 const Sequence MultilineSquareBracketsGroup::TERMINATOR_SEQUENCE = SquareBracketsGroup::TERMINATOR_SEQUENCE;
 
-const std::vector<char> MultilineSquareBracketsGroup::RESERVED_CHARACTERS = {
+const my::vector<char> MultilineSquareBracketsGroup::RESERVED_CHARACTERS = {
     sequenceFirstChar(INITIATOR_SEQUENCE).value(),
     sequenceFirstChar(TERMINATOR_SEQUENCE).value(),
 };
@@ -38,7 +38,7 @@ MayFail<MayFail_<MultilineSquareBracketsGroup>> consumeMultilineSquareBracketsGr
     indentLevel++;
     defer { indentLevel--; }; // restore indent level, because global
 
-    std::vector<MayFail<MayFail_<ProgramSentence>>> sentences;
+    my::vector<MayFail<MayFail_<ProgramSentence>>> sentences;
     MayFail<MayFail_<ProgramSentence>> currentSentence;
 
     auto newlines = size_t(0);
@@ -75,14 +75,14 @@ MayFail<MayFail_<MultilineSquareBracketsGroup>> consumeMultilineSquareBracketsGr
 
 ///////////////////////////////////////////////////////////
 
-MultilineSquareBracketsGroup::MultilineSquareBracketsGroup(const std::vector<ProgramSentence>& sentences)
+MultilineSquareBracketsGroup::MultilineSquareBracketsGroup(const my::vector<ProgramSentence>& sentences)
         : sentences(sentences){}
 
-MayFail_<MultilineSquareBracketsGroup>::MayFail_(const std::vector<MayFail<MayFail_<ProgramSentence>>>& sentences)
+MayFail_<MultilineSquareBracketsGroup>::MayFail_(const my::vector<MayFail<MayFail_<ProgramSentence>>>& sentences)
         : sentences(sentences){}
 
 MayFail_<MultilineSquareBracketsGroup>::MayFail_(const MultilineSquareBracketsGroup& msbg) {
-    auto sentences = std::vector<MayFail<MayFail_<ProgramSentence>>>{};
+    auto sentences = my::vector<MayFail<MayFail_<ProgramSentence>>>{};
     for (auto e: msbg.sentences) {
         sentences.push_back(wrap(e));
     }
@@ -93,7 +93,7 @@ MayFail_<MultilineSquareBracketsGroup>::MayFail_(const MultilineSquareBracketsGr
 }
 
 MayFail_<MultilineSquareBracketsGroup>::operator MultilineSquareBracketsGroup() const {
-    auto sentences = std::vector<ProgramSentence>{};
+    auto sentences = my::vector<ProgramSentence>{};
     for (auto e: this->sentences) {
         sentences.push_back(unwrap(e.value()));
     }

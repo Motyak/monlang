@@ -1,7 +1,8 @@
 #ifndef AST_COMMON_H
 #define AST_COMMON_H
 
-#include <vector>
+#include <utils/mystl/myvector.h>
+
 #include <sstream>
 #include <optional>
 #include <variant>
@@ -23,7 +24,7 @@ struct CharacterAppearance {
     CharacterAppearance(char c, Quantifier ntimes = 1_);
 };
 
-using Sequence = std::vector<CharacterAppearance>;
+using Sequence = my::vector<CharacterAppearance>;
 
 Sequence operator *(int ntimes, const Sequence&);
 std::ostream& operator<<(std::ostream&, const Sequence&);

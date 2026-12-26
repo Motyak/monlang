@@ -5,14 +5,16 @@
 
 #include <monlang/ProgramSentence.h>
 
+#include <utils/mystl/myvector.h>
+
 template <>
 struct MayFail_<MultilineSquareBracketsGroup> {
-    std::vector<MayFail<MayFail_<ProgramSentence>>> sentences;
+    my::vector<MayFail<MayFail_<ProgramSentence>>> sentences;
 
     size_t _tokenLen = 0;
     size_t _tokenId = 123456789;
     MayFail_() = default;
-    explicit MayFail_(const std::vector<MayFail<MayFail_<ProgramSentence>>>&);
+    explicit MayFail_(const my::vector<MayFail<MayFail_<ProgramSentence>>>&);
 
     explicit MayFail_(const MultilineSquareBracketsGroup&);
     explicit operator MultilineSquareBracketsGroup() const;

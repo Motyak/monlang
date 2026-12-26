@@ -13,7 +13,7 @@ const Sequence SquareBracketsGroup::INITIATOR_SEQUENCE __attribute__((init_prior
 const Sequence SquareBracketsGroup::CONTINUATOR_SEQUENCE = {',', SPACE};
 const Sequence SquareBracketsGroup::TERMINATOR_SEQUENCE __attribute__((init_priority(3000))) = {']'};
 
-const std::vector<char> SquareBracketsGroup::RESERVED_CHARACTERS = {
+const my::vector<char> SquareBracketsGroup::RESERVED_CHARACTERS = {
     sequenceFirstChar(INITIATOR_SEQUENCE).value(),
     sequenceFirstChar(CONTINUATOR_SEQUENCE).value(),
     sequenceFirstChar(TERMINATOR_SEQUENCE).value(),
@@ -22,11 +22,11 @@ const std::vector<char> SquareBracketsGroup::RESERVED_CHARACTERS = {
 MayFail<MayFail_<SquareBracketsGroup>> consumeSquareBracketsGroup(std::istringstream& input) {
     RECORD_INPUT_STREAM_PROGRESS();
     TRACE_CUR_FUN();
-    const std::vector<char> terminatorCharacters = {
+    const my::vector<char> terminatorCharacters = {
         sequenceFirstChar(SquareBracketsGroup::TERMINATOR_SEQUENCE).value(),
         sequenceFirstChar(ProgramSentence::TERMINATOR_SEQUENCE).value(),
     };
-    const std::vector<char> termTerminatorChars = {
+    const my::vector<char> termTerminatorChars = {
         sequenceFirstChar(SquareBracketsGroup::CONTINUATOR_SEQUENCE).value(),
         sequenceFirstChar(SquareBracketsGroup::TERMINATOR_SEQUENCE).value(),
         sequenceFirstChar(ProgramSentence::TERMINATOR_SEQUENCE).value(),
@@ -43,7 +43,7 @@ MayFail<MayFail_<SquareBracketsGroup>> consumeSquareBracketsGroup(std::istringst
         return empty_sbg;
     }
 
-    std::vector<MayFail<MayFail_<Term>>> terms;
+    my::vector<MayFail<MayFail_<Term>>> terms;
     MayFail<MayFail_<Term>> currentTerm;
 
     LOOP until (input.peek() == EOF || peekAnyChar(terminatorCharacters, input)) {
@@ -73,9 +73,9 @@ MayFail<MayFail_<SquareBracketsGroup>> consumeSquareBracketsGroup(std::istringst
 
 ///////////////////////////////////////////////////////////
 
-SquareBracketsGroup::SquareBracketsGroup(const std::vector<Term>& terms) : terms(terms){}
+SquareBracketsGroup::SquareBracketsGroup(const my::vector<Term>& terms) : terms(terms){}
 
-MayFail_<SquareBracketsGroup>::MayFail_(const std::vector<MayFail<MayFail_<Term>>>& terms) : terms(terms){}
+MayFail_<SquareBracketsGroup>::MayFail_(const my::vector<MayFail<MayFail_<Term>>>& terms) : terms(terms){}
 
 MayFail_<SquareBracketsGroup>::MayFail_(const SquareBracketsGroup& sbg) {
     this->terms = vec_cast<MayFail<MayFail_<Term>>>(sbg.terms);
